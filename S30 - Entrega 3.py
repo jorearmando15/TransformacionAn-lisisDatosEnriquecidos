@@ -949,6 +949,8 @@ def implementar_solucion():
         print("=" * 60)
         inventory = EcoTechInventoryManager(db_name)
         inventory.inicializar_base_datos()
+        inventory.reporte_ventas_recientes()
+        inventory.reporte_stock_critico()
 
         print("\n" + "=" * 60)
         print("   [ACTIVIDAD 2] ENTREGA 2: SCRAPING DE COMPETENCIA")
@@ -964,11 +966,7 @@ def implementar_solucion():
         else:
             print("\n   No se pudieron capturar productos. Revise debug.html")
 
-        print("\n" + "=" * 60)
-        print("   [ENTREGA 1+2] REPORTES DE INVENTARIO Y COMPETENCIA")
-        print("=" * 60)
-        inventory.reporte_ventas_recientes()
-        inventory.reporte_stock_critico()
+        print("\n[ ANÁLISIS DE MERCADO POST-SCRAPING ]")
         inventory.reporte_competencia()
         df_comparacion = inventory.reporte_comparacion_precios()
         inventory.generar_grafico_comparativo(df_comparacion)
